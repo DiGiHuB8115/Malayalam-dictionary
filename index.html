@@ -677,4 +677,95 @@
       if (googleData && googleData[0]) {
         primaryMeaning = googleData[0].map(i => i[0]).join('');
         if (Array.isArray(googleData[1]) && googleData[1].length > 0) {
-          htmlOutput +
+          htmlOutput += `<div class="source-card"><div class="source-title">📚 ഗൂഗിൾ ഡിക്ഷണറി</div>`;
+          googleData[1].forEach(group => {
+            const posKey = (group[0] || '').toLowerCase();
+            const posLabel = posMalayalam[posKey] || group[0];
+            htmlOutput += `<span class="pos-tag">${posLabel}</span><div class="terms-list">`;
+            (group[1] || []).slice(0, 12).forEach(t => {
+              htmlOutput += `<span class="term-badge" onclick="copyText('${t.replace(/'/g, "\\'")}')">${t}</span>`;
+            });
+            htmlOutput += `</div>`;
+          });
+          htmlOutput += `</div>`;
+        }
+      }
+
+      // 2) MyMemory
+      if (myMemData && myMemData.responseData?.translatedText) {
+        const mmMain = myMemData.responseData.translatedText;
+        if (!primaryMeaning) primaryMeaning = mmMain;
+        const mmSet = new Set();
+        if (mmMain && mmMain.toLowerCase() !== primaryMeaning.toLowerCase()) mmSet.add(mmMain);
+        (myMemData.matches || []).forEach(m => {
+          if (m.translation && m.translation.length < 45 && m.translation !== primaryMeaning) {
+            mmSet.add(m.translation);
+          }
+        });
+        if (mmSet.size > 0) {
+          htmlOutput += `<div class="source-card"><div class="source-title">🌐 മറ്റ് അർത്ഥങ്ങൾ (MyMemory)</div><div class="terms-list">`;
+          Array.from(mmSet).slice(0, 8).forEach(t => {
+            htmlOutput += `<span class="term-badge" onclick="copyText('${t.replace(/'/g, "\\'")}')">${t}</span>`;
+          });
+          htmlOutput += `</div></div>`;
+        }
+      }
+
+      // 3) Malayalam Wiktionary
+      if (wikiData && wikiData.query?.pages) {
+        const pages = Object.values(wikiData.query.pages);
+        if (pages[0]?.extract) {
+          const clean = pages[0].extract.trim().slice(0, 300);
+          if (clean) {
+            htmlOutput += `<div class="source-card wiki-card"><div class="source-title">📘 മലയാളം വിക്ഷണറി</div><div class="def-text">${clean}...</div></div>`;
+          }
+        }
+      }
+
+      if (!primaryMeaning) {
+        mainMeaningEl.textContent = 'അർത്ഥം ലഭിച്ചില്ല. മുകളിലെ "ഓളത്തിൽ കാണുക" ബട്ടൺ ഉപയോഗിക്കുക.';
+      } else {
+        mainMeaningEl.textContent = primaryMeaning;
+        multiResultsEl.innerHTML = htmlOutput;
+      }
+    }
+
+    // 6. Utilities
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      inputText.value = '';
+      suggestionsBar.innerHTML = '';
+      resultBox.classList.remove('show');
+      inputText.focus();
+    });
+
+    document.getElementById('copyInputBtn').addEventListener('click', () => {
+      if (inputText.value.trim()) copyText(inputText.value);
+    });
+
+    document.getElementById('copyResultBtn').addEventListener('click', () => {
+      const txt = document.getElementById('mainMeaning').textContent;
+      if (txt) copyText(txt);
+    });
+
+    document.getElementById('speakBtn').addEventListener('click', () => {
+      const txt = document.getElementById('mainMeaning').textContent;
+      if (!txt || !('speechSynthesis' in window)) return;
+      const utter = new SpeechSynthesisUtterance(txt);
+      utter.lang = currentMode === 'en-ml' ? 'ml-IN' : 'en-US';
+      window.speechSynthesis.speak(utter);
+    });
+
+    function copyText(txt) {
+      navigator.clipboard.writeText(txt);
+      showToast('കോപ്പി ചെയ്തു!');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2000);
+    }
+  </script>
+</body>
+</html>
