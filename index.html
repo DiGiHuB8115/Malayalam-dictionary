@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DiGi Malayalam Dictionary | ഓളം & ഗൂഗിൾ</title>
+  <title>DiGi Malayalam Dictionary</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-gradient: linear-gradient(135deg, #050810 0%, #0b1324 50%, #071418 100%);
-      --card-bg: rgba(15, 23, 42, 0.92);
-      --card-border: rgba(56, 189, 248, 0.3);
+      --card-bg: rgba(15, 23, 42, 0.94);
+      --card-border: rgba(56, 189, 248, 0.35);
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --accent-blue: #38bdf8;
@@ -101,15 +101,14 @@
       align-items: center;
       justify-content: center;
       box-shadow: var(--shadow);
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.2s ease;
     }
 
     .theme-toggle:hover {
       transform: scale(1.08);
-      border-color: var(--accent-blue);
     }
 
-    /* Header & Clear Circular User Logo */
+    /* Header & Clear Circular Logo */
     .header {
       text-align: center;
       margin-bottom: 18px;
@@ -162,10 +161,8 @@
       border-radius: 22px;
       padding: 20px;
       box-shadow: var(--shadow);
-      backdrop-filter: blur(12px);
     }
 
-    /* Mode Tabs */
     .mode-bar {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -174,9 +171,7 @@
     }
 
     @media (max-width: 520px) {
-      .mode-bar {
-        grid-template-columns: 1fr;
-      }
+      .mode-bar { grid-template-columns: 1fr; }
     }
 
     .mode-btn {
@@ -188,17 +183,14 @@
       font-weight: 700;
       font-size: 0.92rem;
       cursor: pointer;
-      transition: all 0.2s ease;
     }
 
     .mode-btn.active {
       background: linear-gradient(135deg, #0ea5e9, #22c55e);
       color: #03101c;
       border-color: transparent;
-      box-shadow: 0 4px 14px rgba(34, 197, 94, 0.35);
     }
 
-    /* Input Area */
     .input-box {
       position: relative;
       margin-bottom: 10px;
@@ -215,7 +207,6 @@
       font-size: 1.15rem;
       resize: vertical;
       outline: none;
-      transition: border-color 0.2s;
     }
 
     textarea:focus {
@@ -234,17 +225,8 @@
       border-radius: 50%;
       font-size: 0.95rem;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
-    .clear-btn:hover {
-      background: #f43f5e;
-      color: #ffffff;
-    }
-
-    /* Manglish Suggestions Bar */
     .suggestions-bar {
       display: flex;
       gap: 8px;
@@ -264,12 +246,6 @@
       cursor: pointer;
     }
 
-    .sug-chip:hover {
-      background: var(--accent-blue);
-      color: #03101c;
-    }
-
-    /* Action Buttons */
     .action-row {
       display: flex;
       gap: 10px;
@@ -288,7 +264,6 @@
       font-weight: 700;
       font-size: 1rem;
       cursor: pointer;
-      box-shadow: 0 5px 15px rgba(34, 197, 94, 0.3);
     }
 
     .btn-copy {
@@ -304,7 +279,6 @@
       cursor: pointer;
     }
 
-    /* Result Box */
     .result-box {
       background: var(--input-bg);
       border: 1.5px solid var(--card-border);
@@ -352,20 +326,10 @@
       text-decoration: none;
     }
 
-    .icon-btn:hover {
-      background: var(--accent-blue);
-      color: #03101c;
-    }
-
     .olam-btn {
       background: rgba(251, 146, 60, 0.18);
       border: 1px solid var(--accent-orange);
       color: var(--accent-orange);
-    }
-
-    .olam-btn:hover {
-      background: var(--accent-orange);
-      color: #03101c;
     }
 
     .main-meaning {
@@ -384,11 +348,6 @@
       margin-top: 12px;
     }
 
-    .source-card.olam-card {
-      border-left-color: var(--accent-orange);
-      background: rgba(251, 146, 60, 0.07);
-    }
-
     .source-card.wiki-card {
       border-left-color: var(--accent-purple);
       background: rgba(192, 132, 252, 0.07);
@@ -399,13 +358,6 @@
       font-weight: 700;
       color: var(--accent-blue);
       margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .olam-card .source-title {
-      color: var(--accent-orange);
     }
 
     .wiki-card .source-title {
@@ -441,32 +393,9 @@
       cursor: pointer;
     }
 
-    .term-badge:hover {
-      background: var(--accent-green);
-      color: #03101c;
-    }
-
     .def-text {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       line-height: 1.6;
-      margin-bottom: 6px;
-    }
-
-    .status-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-top: 14px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--card-border);
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .status-pill {
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.06);
     }
 
     .loading {
@@ -495,13 +424,10 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.3s;
-      box-shadow: var(--shadow);
       z-index: 999;
     }
 
-    .toast.show {
-      opacity: 1;
-    }
+    .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
@@ -515,13 +441,13 @@
     <button class="theme-toggle" id="themeToggle" title="ഡേ / നൈറ്റ് മോഡ്">☀️</button>
   </div>
 
-  <!-- Header with Clear User DiGi Logo -->
+  <!-- Header -->
   <div class="header">
     <div class="logo-ring">
       <img src="https://i.imgur.com/GLqbAYC.png" alt="DiGi Logo" class="logo-img" />
     </div>
     <h1>DiGi Malayalam Dictionary</h1>
-    <p class="subtitle">ഓളം • ഗൂഗിൾ • മൈമെമ്മറി • വിക്ഷണറി • മംഗ്ലീഷ് ടൈപ്പിംഗ്</p>
+    <p class="subtitle">ഗൂഗിൾ • മൈമെമ്മറി • വിക്ഷണറി • ഓളം • മംഗ്ലീഷ് ടൈപ്പിംഗ്</p>
   </div>
 
   <!-- Main Card -->
@@ -533,24 +459,22 @@
     </div>
 
     <div class="input-box">
-      <textarea id="inputText" placeholder="ഇവിടെ ഇംഗ്ലീഷ് വാക്ക് ടൈപ്പ് ചെയ്യുക... (ഉദാ: Knowledge, Love, Success)"></textarea>
+      <textarea id="inputText" placeholder="ഇവിടെ ഇംഗ്ലീഷ് വാക്ക് ടൈപ്പ് ചെയ്യുക... (ഉദാ: Knowledge, Success)"></textarea>
       <button class="clear-btn" id="clearBtn" title="മായ്ക്കുക">✖</button>
     </div>
 
-    <!-- Live Manglish Suggestions -->
     <div class="suggestions-bar" id="suggestionsBar"></div>
 
     <div class="action-row">
-      <button class="btn-primary" id="searchBtn">🔍 മലയാളം അർത്ഥം കണ്ടെത്തുക</button>
+      <button class="btn-primary" id="searchBtn">🔍 അർത്ഥം കണ്ടെത്തുക</button>
       <button class="btn-copy" id="copyInputBtn">📋 കോപ്പി ചെയ്യുക</button>
     </div>
 
-    <!-- Dictionary Result Box -->
     <div class="result-box" id="resultBox">
       <div class="result-header">
         <span class="result-label" id="resultLabel">മലയാളം അർത്ഥം</span>
         <div class="result-tools">
-          <a class="icon-btn olam-btn" id="olamDirectLink" href="#" target="_blank">📖 ഓളത്തിൽ തുറക്കുക</a>
+          <a class="icon-btn olam-btn" id="olamDirectLink" href="#" target="_blank">📖 ഓളത്തിൽ കാണുക</a>
           <button class="icon-btn" id="speakBtn">🔊 കേൾക്കുക</button>
           <button class="icon-btn" id="copyResultBtn">📋 കോപ്പി</button>
         </div>
@@ -558,15 +482,14 @@
 
       <div class="main-meaning" id="mainMeaning"></div>
       <div id="multiDictResults"></div>
-      <div class="status-row" id="statusRow"></div>
     </div>
   </div>
 
-  <footer>DiGi • ഓളം, ഗൂഗിൾ, മൈമെമ്മറി &amp; വിക്ഷണറി സംയോജിത ഡിക്ഷണറി</footer>
+  <footer>DiGi • Malayalam Dictionary &amp; മംഗ്ലീഷ് ടൈപ്പിംഗ് ടൂൾ</footer>
   <div class="toast" id="toast">കോപ്പി ചെയ്തു!</div>
 
   <script>
-    // 1. Live Date & Time (Shortened Malayalam Weekday without 'ആഴ്ച')
+    // 1. Live Date & Time
     const mlDays = ['ഞായർ', 'തിങ്കൾ', 'ചൊവ്വ', 'ബുധൻ', 'വ്യാഴം', 'വെള്ളി', 'ശനി'];
     function updateDateTime() {
       const now = new Date();
@@ -582,25 +505,33 @@
     setInterval(updateDateTime, 1000);
     updateDateTime();
 
-    // 2. Day / Night Theme Toggle (Default Dark)
+    // 2. Day / Night Theme Toggle
     const themeToggle = document.getElementById('themeToggle');
-    const htmlEl = document.documentElement;
     themeToggle.addEventListener('click', () => {
-      const isDark = htmlEl.getAttribute('data-theme') === 'dark';
-      htmlEl.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
       themeToggle.textContent = isDark ? '🌙' : '☀️';
     });
 
     const posMalayalam = {
-      noun: 'നാമം (Noun)',
-      verb: 'ക്രിയ (Verb)',
-      adjective: 'വിശേഷണം (Adjective)',
-      adverb: 'ക്രിയാവിശേഷണം (Adverb)',
-      pronoun: 'സർവ്വനാമം (Pronoun)',
-      preposition: 'ഉപസർഗ്ഗം (Preposition)',
-      conjunction: 'സംയോജകം (Conjunction)',
-      interjection: 'വ്യാക്ഷേപകം (Interjection)'
+      noun: 'നാമം', verb: 'ക്രിയ', adjective: 'വിശേഷണം', adverb: 'ക്രിയാവിശേഷണം',
+      pronoun: 'സർവ്വനാമം', preposition: 'ഉപസർഗ്ഗം', conjunction: 'സംയോജകം', interjection: 'വ്യാക്ഷേപകം'
     };
+
+    // Timeout-safe fetch (never hangs!)
+    async function safeFetchJson(url, timeoutMs = 4500) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { signal: controller.signal });
+        clearTimeout(timer);
+        if (!res.ok) return null;
+        return await res.json();
+      } catch {
+        clearTimeout(timer);
+        return null;
+      }
+    }
 
     // 3. Mode Switching
     let currentMode = 'en-ml';
@@ -621,7 +552,7 @@
         resultBox.classList.remove('show');
 
         if (currentMode === 'en-ml') {
-          inputText.placeholder = 'ഇവിടെ ഇംഗ്ലീഷ് വാക്ക് ടൈപ്പ് ചെയ്യുക... (ഉദാ: Knowledge, Love, Success)';
+          inputText.placeholder = 'ഇവിടെ ഇംഗ്ലീഷ് വാക്ക് ടൈപ്പ് ചെയ്യുക... (ഉദാ: Knowledge, Success)';
           searchBtn.textContent = '🔍 മലയാളം അർത്ഥം കണ്ടെത്തുക';
           resultLabel.textContent = 'മലയാളം അർത്ഥം';
         } else if (currentMode === 'ml-en') {
@@ -629,13 +560,19 @@
           searchBtn.textContent = '🔍 ഇംഗ്ലീഷ് അർത്ഥം കണ്ടെത്തുക';
           resultLabel.textContent = 'ഇംഗ്ലീഷ് അർത്ഥം';
         } else {
-          inputText.placeholder = 'മംഗ്ലീഷിൽ ടൈപ്പ് ചെയ്ത് Space അമർത്തുക... (ഉദാ: namaskaram keralam)';
+          inputText.placeholder = 'മംഗ്ലീഷിൽ ടൈപ്പ് ചെയ്ത് Space അമർത്തുക... (ഉദാ: namaskaram)';
           searchBtn.textContent = '✨ മലയാളത്തിലേക്ക് മാറ്റുക';
         }
       });
     });
 
     // 4. Manglish Transliteration
+    async function getTransliteration(word) {
+      const data = await safeFetchJson(`https://inputtools.google.com/request?text=${encodeURIComponent(word)}&itc=ml-t-i0-und&num=5&cp=0&cs=1&ie=utf-8&oe=utf-8&app=demopage`, 3000);
+      if (data && data[0] === 'SUCCESS' && data[1]?.[0]?.[1]) return data[1][0][1];
+      return [];
+    }
+
     inputText.addEventListener('keydown', async (e) => {
       if (e.key === 'Enter' && !e.shiftKey && currentMode !== 'manglish') {
         e.preventDefault();
@@ -648,111 +585,40 @@
         if (lastWord && /^[a-zA-Z]+$/.test(lastWord)) {
           e.preventDefault();
           const list = await getTransliteration(lastWord);
-          if (list.length > 0) {
-            words[words.length - 1] = list[0];
-            inputText.value = words.join(' ') + ' ';
-            suggestionsBar.innerHTML = '';
-          } else {
-            inputText.value += ' ';
-          }
+          words[words.length - 1] = list[0] || lastWord;
+          inputText.value = words.join(' ') + ' ';
+          suggestionsBar.innerHTML = '';
         }
       }
     });
 
     let sugTimeout;
     inputText.addEventListener('input', () => {
-      if (currentMode === 'en-ml') {
-        suggestionsBar.innerHTML = '';
-        return;
-      }
+      if (currentMode === 'en-ml') { suggestionsBar.innerHTML = ''; return; }
       clearTimeout(sugTimeout);
       const words = inputText.value.split(/\s+/);
       const lastWord = words[words.length - 1];
-      if (!lastWord || !/^[a-zA-Z]+$/.test(lastWord)) {
+      if (!lastWord || !/^[a-zA-Z]+$/.test(lastWord)) { suggestionsBar.innerHTML = ''; return; }
+      sugTimeout = setTimeout(async () => {
+        const list = await getTransliteration(lastWord);
         suggestionsBar.innerHTML = '';
-        return;
-      }
-      sugTimeout = setTimeout(() => showSuggestions(lastWord), 160);
+        list.forEach(item => {
+          const chip = document.createElement('button');
+          chip.className = 'sug-chip';
+          chip.textContent = item;
+          chip.onclick = () => {
+            const w = inputText.value.split(/\s+/);
+            w[w.length - 1] = item;
+            inputText.value = w.join(' ') + ' ';
+            suggestionsBar.innerHTML = '';
+            inputText.focus();
+          };
+          suggestionsBar.appendChild(chip);
+        });
+      }, 150);
     });
 
-    async function getTransliteration(word) {
-      try {
-        const url = `https://inputtools.google.com/request?text=${encodeURIComponent(word)}&itc=ml-t-i0-und&num=5&cp=0&cs=1&ie=utf-8&oe=utf-8&app=demopage`;
-        const res = await fetch(url);
-        const data = await res.json();
-        if (data[0] === 'SUCCESS' && data[1]?.[0]?.[1]) return data[1][0][1];
-      } catch (e) {}
-      return [];
-    }
-
-    async function showSuggestions(word) {
-      const list = await getTransliteration(word);
-      suggestionsBar.innerHTML = '';
-      list.forEach(item => {
-        const chip = document.createElement('button');
-        chip.className = 'sug-chip';
-        chip.textContent = item;
-        chip.onclick = () => {
-          const words = inputText.value.split(/\s+/);
-          words[words.length - 1] = item;
-          inputText.value = words.join(' ') + ' ';
-          suggestionsBar.innerHTML = '';
-          inputText.focus();
-        };
-        suggestionsBar.appendChild(chip);
-      });
-    }
-
-    // CORS-safe Fetch Helper (Tries direct first, then AllOrigins proxy)
-    async function fetchWithCorsFallback(url, isJson = true) {
-      try {
-        const direct = await fetch(url);
-        if (direct.ok) return isJson ? await direct.json() : await direct.text();
-      } catch (e) {}
-
-      // Fallback via AllOrigins proxy (bypasses browser CORS blocks)
-      const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`;
-      const res = await fetch(proxyUrl);
-      if (!res.ok) throw new Error('Proxy failed');
-      const wrapped = await res.json();
-      if (!wrapped.contents) throw new Error('Empty proxy content');
-      return isJson ? JSON.parse(wrapped.contents) : wrapped.contents;
-    }
-
-    // Fetch & Parse Olam.in Dictionary directly via CORS proxy
-    async function fetchOlamDictionary(word, mode) {
-      const path = mode === 'en-ml' ? 'en_ml' : 'ml_ml';
-      const olamUrl = `https://olam.in/Dictionary/${path}/${encodeURIComponent(word.toLowerCase())}`;
-      const htmlText = await fetchWithCorsFallback(olamUrl, false);
-      const doc = new DOMParser().parseFromString(htmlText, 'text/html');
-
-      const meanings = [];
-      // Olam uses .definitions li or .olam-defs li
-      doc.querySelectorAll('.definitions li, ol.definitions li, #results li').forEach(li => {
-        const txt = li.textContent.replace(/\s+/g, ' ').trim();
-        if (txt && txt.length > 1 && txt.length < 160 && !meanings.includes(txt)) {
-          meanings.push(txt);
-        }
-      });
-      return meanings.slice(0, 15);
-    }
-
-    // Translate English explanation to Malayalam
-    async function translateToMalayalam(txt) {
-      try {
-        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ml&dt=t&q=${encodeURIComponent(txt)}`;
-        const d = await fetchWithCorsFallback(url, true);
-        if (d?.[0]) return d[0].map(i => i[0]).join('');
-      } catch {}
-      try {
-        const mm = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(txt)}&langpair=en|ml`).then(r => r.json());
-        return mm?.responseData?.translatedText || '';
-      } catch {
-        return '';
-      }
-    }
-
-    // 5. Multi-Source Lookup (Olam + Google + MyMemory + Wiktionary + Translated Definitions)
+    // 5. Fast & Reliable Dictionary Lookup (No Hanging Proxies)
     searchBtn.addEventListener('click', runLookup);
 
     async function runLookup() {
@@ -786,179 +652,29 @@
       const sl = currentMode === 'en-ml' ? 'en' : 'ml';
       const tl = currentMode === 'en-ml' ? 'ml' : 'en';
 
+      // Direct Olam Link
       const olamPath = currentMode === 'en-ml' ? 'en_ml' : 'ml_ml';
       olamDirectLink.href = `https://olam.in/Dictionary/${olamPath}/${encodeURIComponent(text.toLowerCase())}`;
 
       const mainMeaningEl = document.getElementById('mainMeaning');
       const multiResultsEl = document.getElementById('multiDictResults');
-      const statusRow = document.getElementById('statusRow');
 
       resultBox.classList.add('show');
-      mainMeaningEl.innerHTML = '<span class="loading">ഓളം, ഗൂഗിൾ, മൈമെമ്മറി, വിക്ഷണറി എന്നിവയിൽ തിരയുന്നു...</span>';
+      mainMeaningEl.innerHTML = '<span class="loading">അർത്ഥം തിരയുന്നു...</span>';
       multiResultsEl.innerHTML = '';
-      statusRow.innerHTML = '';
 
-      const googleUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${tl}&dt=t&dt=bd&q=${encodeURIComponent(text)}`;
-      const myMemUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${sl}|${tl}`;
-      const wikiUrl = `https://ml.wiktionary.org/w/api.php?action=query&prop=extracts&explaintext=1&exintro=1&titles=${encodeURIComponent(text.toLowerCase())}&format=json&origin=*`;
-      const freeDictUrl = `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(text)}`;
-
-      const [olamRes, googleRes, myMemRes, wikiRes, freeDictRes] = await Promise.allSettled([
-        !text.includes(' ') ? fetchOlamDictionary(text, currentMode) : Promise.resolve([]),
-        fetchWithCorsFallback(googleUrl, true),
-        fetch(myMemUrl).then(r => r.json()),
-        fetch(wikiUrl).then(r => r.json()),
-        currentMode === 'en-ml' && !text.includes(' ')
-          ? fetch(freeDictUrl).then(r => r.ok ? r.json() : null)
-          : Promise.resolve(null)
+      // Direct CORS-friendly APIs only (with 4.5s timeout each)
+      const [googleData, myMemData, wikiData] = await Promise.all([
+        safeFetchJson(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${tl}&dt=t&dt=bd&q=${encodeURIComponent(text)}`),
+        safeFetchJson(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${sl}|${tl}`),
+        safeFetchJson(`https://ml.wiktionary.org/w/api.php?action=query&prop=extracts&explaintext=1&exintro=1&titles=${encodeURIComponent(text.toLowerCase())}&format=json&origin=*`)
       ]);
 
       let primaryMeaning = '';
       let htmlOutput = '';
-      const statuses = [];
 
-      // 1) Olam Dictionary Results
-      if (olamRes.status === 'fulfilled' && olamRes.value.length > 0) {
-        statuses.push('✅ ഓളം (Olam)');
-        if (!primaryMeaning) primaryMeaning = olamRes.value[0];
-        htmlOutput += `<div class="source-card olam-card"><div class="source-title"><span>🟠 ഓളം ഡിക്ഷണറി (Olam.in)</span></div><div class="terms-list">`;
-        olamRes.value.forEach(m => {
-          htmlOutput += `<span class="term-badge" onclick="copyText('${m.replace(/'/g, "\\'")}')">${m}</span>`;
-        });
-        htmlOutput += `</div></div>`;
-      } else {
-        statuses.push('⚪ ഓളം (കണ്ടെത്തിയില്ല)');
-      }
-
-      // 2) Google Dictionary Results
-      if (googleRes.status === 'fulfilled' && googleRes.value?.[0]) {
-        statuses.push('✅ ഗൂഗിൾ');
-        const gMain = googleRes.value[0].map(i => i[0]).join('');
-        if (!primaryMeaning) primaryMeaning = gMain;
-
-        if (Array.isArray(googleRes.value[1]) && googleRes.value[1].length > 0) {
-          let gHtml = `<div class="source-card"><div class="source-title"><span>🔵 ഗൂഗിൾ ഡിക്ഷണറി (Google)</span></div>`;
-          googleRes.value[1].forEach(group => {
-            const posKey = (group[0] || '').toLowerCase();
-            const posLabel = posMalayalam[posKey] || group[0];
-            const terms = group[1] || [];
-            gHtml += `<span class="pos-tag">${posLabel}</span><div class="terms-list">`;
-            terms.slice(0, 12).forEach(t => {
-              gHtml += `<span class="term-badge" onclick="copyText('${t.replace(/'/g, "\\'")}')">${t}</span>`;
-            });
-            gHtml += `</div>`;
-          });
-          gHtml += `</div>`;
-          htmlOutput += gHtml;
-        }
-      } else {
-        statuses.push('⚪ ഗൂഗിൾ');
-      }
-
-      // 3) MyMemory Results
-      if (myMemRes.status === 'fulfilled' && myMemRes.value?.responseData?.translatedText) {
-        statuses.push('✅ മൈമെമ്മറി');
-        const mmMain = myMemRes.value.responseData.translatedText;
-        if (!primaryMeaning) primaryMeaning = mmMain;
-        const mmSet = new Set();
-        if (mmMain && mmMain !== primaryMeaning) mmSet.add(mmMain);
-        (myMemRes.value.matches || []).forEach(m => {
-          if (m.translation && m.translation.length < 50 && m.translation !== primaryMeaning) {
-            mmSet.add(m.translation);
-          }
-        });
-        if (mmSet.size > 0) {
-          htmlOutput += `<div class="source-card"><div class="source-title"><span>🌐 മറ്റ് അർത്ഥങ്ങൾ (MyMemory)</span></div><div class="terms-list">`;
-          Array.from(mmSet).slice(0, 8).forEach(t => {
-            htmlOutput += `<span class="term-badge" onclick="copyText('${t.replace(/'/g, "\\'")}')">${t}</span>`;
-          });
-          htmlOutput += `</div></div>`;
-        }
-      }
-
-      // 4) Detailed Explanations Translated to Malayalam
-      if (freeDictRes.status === 'fulfilled' && Array.isArray(freeDictRes.value) && freeDictRes.value[0]) {
-        const meanings = (freeDictRes.value[0].meanings || []).slice(0, 2);
-        const translatedDefs = await Promise.all(meanings.map(async m => {
-          const def = m.definitions?.[0]?.definition;
-          if (!def) return null;
-          const mlDef = await translateToMalayalam(def);
-          if (!mlDef) return null;
-          const posLabel = posMalayalam[m.partOfSpeech?.toLowerCase()] || m.partOfSpeech;
-          return { pos: posLabel, mlDef };
-        }));
-
-        const validDefs = translatedDefs.filter(Boolean);
-        if (validDefs.length > 0) {
-          statuses.push('✅ വിശദീകരണം');
-          htmlOutput += `<div class="source-card wiki-card"><div class="source-title"><span>📖 വിശദമായ മലയാളം അർത്ഥം</span></div>`;
-          validDefs.forEach(d => {
-            htmlOutput += `<span class="pos-tag">${d.pos}</span><div class="def-text">${d.mlDef}</div>`;
-          });
-          htmlOutput += `</div>`;
-        }
-      }
-
-      // 5) Malayalam Wiktionary
-      if (wikiRes.status === 'fulfilled' && wikiRes.value?.query?.pages) {
-        const pages = Object.values(wikiRes.value.query.pages);
-        if (pages[0] && pages[0].extract) {
-          const cleanExtract = pages[0].extract.trim().slice(0, 320);
-          if (cleanExtract) {
-            statuses.push('✅ വിക്ഷണറി');
-            htmlOutput += `<div class="source-card wiki-card"><div class="source-title"><span>📘 മലയാളം വിക്ഷണറി (Wiktionary)</span></div><div class="def-text">${cleanExtract}...</div></div>`;
-          }
-        }
-      }
-
-      if (!primaryMeaning) {
-        mainMeaningEl.textContent = 'അർത്ഥം കണ്ടെത്താനായില്ല. ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിക്കുക.';
-      } else {
-        mainMeaningEl.textContent = primaryMeaning;
-        multiResultsEl.innerHTML = htmlOutput;
-      }
-
-      statusRow.innerHTML = statuses.map(s => `<span class="status-pill">${s}</span>`).join('');
-    }
-
-    // 6. Clear, Copy & Speak
-    document.getElementById('clearBtn').addEventListener('click', () => {
-      inputText.value = '';
-      suggestionsBar.innerHTML = '';
-      resultBox.classList.remove('show');
-      inputText.focus();
-    });
-
-    document.getElementById('copyInputBtn').addEventListener('click', () => {
-      if (!inputText.value.trim()) return showToast('കോപ്പി ചെയ്യാൻ ടെക്സ്റ്റ് ഇല്ല');
-      copyText(inputText.value);
-    });
-
-    document.getElementById('copyResultBtn').addEventListener('click', () => {
-      const txt = document.getElementById('mainMeaning').textContent;
-      if (!txt) return;
-      copyText(txt);
-    });
-
-    document.getElementById('speakBtn').addEventListener('click', () => {
-      const txt = document.getElementById('mainMeaning').textContent;
-      if (!txt || !('speechSynthesis' in window)) return;
-      const utter = new SpeechSynthesisUtterance(txt);
-      utter.lang = currentMode === 'en-ml' ? 'ml-IN' : 'en-US';
-      window.speechSynthesis.speak(utter);
-    });
-
-    function copyText(txt) {
-      navigator.clipboard.writeText(txt);
-      showToast('കോപ്പി ചെയ്തു!');
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2000);
-    }
-  </script>
-</body>
-</html>
+      // 1) Google Dictionary
+      if (googleData && googleData[0]) {
+        primaryMeaning = googleData[0].map(i => i[0]).join('');
+        if (Array.isArray(googleData[1]) && googleData[1].length > 0) {
+          htmlOutput +
