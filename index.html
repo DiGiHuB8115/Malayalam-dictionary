@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="ml" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DiGi Malayalam Dictionary | ഓളം & ഗൂഗിൾ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #050810 0%, #0b1324 50%, #071418 100%);
+      --card-bg: rgba(15, 23, 42, 0.92);
+      --card-border: rgba(56, 189, 248, 0.3);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-blue: #38bdf8;
+      --accent-green: #4ade80;
+      --accent-purple: #c084fc;
+      --accent-orange: #fb923c;
+      --input-bg: #111c33;
+      --pill-bg: rgba(15, 23, 42, 0.95);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    [data-theme="light"] {
+      --bg-gradient: linear-gradient(135deg, #bbf7d0 0%, #dcfce7 50%, #bae6fd 100%);
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --card-border: rgba(22, 163, 74, 0.35);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent-blue: #0284c7;
+      --accent-green: #16a34a;
+      --accent-purple: #9333ea;
+      --accent-orange: #ea580c;
+      --input-bg: #f1f5f9;
+      --pill-bg: rgba(255, 255, 255, 0.95);
+      --shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans Malayalam', 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      transition: background 0.3s ease, color 0.3s ease;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      width: 100%;
+      max-width: 840px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .datetime-group {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: var(--pill-bg);
+      border: 1.5px solid var(--card-border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent-green);
+      box-shadow: var(--shadow);
+    }
+
+    .pill.time-pill {
+      color: var(--accent-blue);
+    }
+
+    .theme-toggle {
+      background: var(--pill-bg);
+      border: 1.5px solid var(--card-border);
+      color: var(--text-main);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      transform: scale(1.08);
+      border-color: var(--accent-blue);
+    }
+
+    /* Header & Clear Circular User Logo */
+    .header {
+      text-align: center;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-ring {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #38bdf8, #4ade80, #a855f7, #f43f5e);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #ffffff;
+      display: block;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-green), var(--accent-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Main Card */
+    .main-card {
+      width: 100%;
+      max-width: 840px;
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    /* Mode Tabs */
+    .mode-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 520px) {
+      .mode-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mode-btn {
+      padding: 11px 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--card-border);
+      background: var(--input-bg);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background: linear-gradient(135deg, #0ea5e9, #22c55e);
+      color: #03101c;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(34, 197, 94, 0.35);
+    }
+
+    /* Input Area */
+    .input-box {
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 92px;
+      padding: 14px 44px 14px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--card-border);
+      background: var(--input-bg);
+      color: var(--text-main);
+      font-size: 1.15rem;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    textarea:focus {
+      border-color: var(--accent-blue);
+    }
+
+    .clear-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(244, 63, 94, 0.15);
+      border: none;
+      color: #fb7185;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clear-btn:hover {
+      background: #f43f5e;
+      color: #ffffff;
+    }
+
+    /* Manglish Suggestions Bar */
+    .suggestions-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      min-height: 8px;
+    }
+
+    .sug-chip {
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid var(--accent-blue);
+      color: var(--text-main);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sug-chip:hover {
+      background: var(--accent-blue);
+      color: #03101c;
+    }
+
+    /* Action Buttons */
+    .action-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      flex: 2;
+      min-width: 180px;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #0ea5e9, #22c55e);
+      color: #03101c;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(34, 197, 94, 0.3);
+    }
+
+    .btn-copy {
+      flex: 1;
+      min-width: 120px;
+      padding: 13px 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #8b5cf6, #ec4899);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    /* Result Box */
+    .result-box {
+      background: var(--input-bg);
+      border: 1.5px solid var(--card-border);
+      border-radius: 16px;
+      padding: 18px;
+      display: none;
+    }
+
+    .result-box.show {
+      display: block;
+    }
+
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .result-label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--accent-green);
+    }
+
+    .result-tools {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .icon-btn {
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid var(--accent-blue);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .icon-btn:hover {
+      background: var(--accent-blue);
+      color: #03101c;
+    }
+
+    .olam-btn {
+      background: rgba(251, 146, 60, 0.18);
+      border: 1px solid var(--accent-orange);
+      color: var(--accent-orange);
+    }
+
+    .olam-btn:hover {
+      background: var(--accent-orange);
+      color: #03101c;
+    }
+
+    .main-meaning {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--accent-green);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .source-card {
+      background: rgba(56, 189, 248, 0.06);
+      border-left: 3.5px solid var(--accent-blue);
+      padding: 12px 14px;
+      border-radius: 0 12px 12px 0;
+      margin-top: 12px;
+    }
+
+    .source-card.olam-card {
+      border-left-color: var(--accent-orange);
+      background: rgba(251, 146, 60, 0.07);
+    }
+
+    .source-card.wiki-card {
+      border-left-color: var(--accent-purple);
+      background: rgba(192, 132, 252, 0.07);
+    }
+
+    .source-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .olam-card .source-title {
+      color: var(--accent-orange);
+    }
+
+    .wiki-card .source-title {
+      color: var(--accent-purple);
+    }
+
+    .pos-tag {
+      display: inline-block;
+      background: rgba(192, 132, 252, 0.2);
+      color: var(--accent-purple);
+      border: 1px solid rgba(192, 132, 252, 0.4);
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin: 6px 0;
+    }
+
+    .terms-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .term-badge {
+      background: rgba(74, 222, 128, 0.14);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      color: var(--text-main);
+      padding: 5px 12px;
+      border-radius: 9px;
+      font-size: 0.96rem;
+      cursor: pointer;
+    }
+
+    .term-badge:hover {
+      background: var(--accent-green);
+      color: #03101c;
+    }
+
+    .def-text {
+      font-size: 0.98rem;
+      line-height: 1.6;
+      margin-bottom: 6px;
+    }
+
+    .status-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--card-border);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .status-pill {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .loading {
+      color: var(--accent-blue);
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+
+    footer {
+      margin-top: 22px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--accent-green);
+      color: #03101c;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+      box-shadow: var(--shadow);
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="datetime-group">
+      <div class="pill" id="dateDisplay">--/--/----</div>
+      <div class="pill time-pill" id="timeDisplay">--:--:--</div>
+    </div>
+    <button class="theme-toggle" id="themeToggle" title="ഡേ / നൈറ്റ് മോഡ്">☀️</button>
+  </div>
+
+  <!-- Header with Clear User DiGi Logo -->
+  <div class="header">
+    <div class="logo-ring">
+      <img src="https://i.imgur.com/GLqbAYC.png" alt="DiGi Logo" class="logo-img" />
+    </div>
+    <h1>DiGi Malayalam Dictionary</h1>
+    <p class="subtitle">ഓളം • ഗൂഗിൾ • മൈമെമ്മറി • വിക്ഷണറി • മംഗ്ലീഷ് ടൈപ്പിംഗ്</p>
+  </div>
+
+  <!-- Main Card -->
+  <div class="main-card">
+    <div class="mode-bar">
+      <button class="mode-btn active" data-mode="en-ml">ഇംഗ്ലീഷ് → മലയാളം</button>
+      <button class="mode-btn" data-mode="ml-en">മലയാളം → ഇംഗ്ലീഷ്</button>
+      <button class="mode-btn" data-mode="manglish">മംഗ്ലീഷ് ടൈപ്പിംഗ്</button>
+    </div>
+
+    <div class="input-box">
+      <textarea id="inputText" placeholder="ഇവിടെ ഇംഗ്ലീഷ് വാക്ക് ടൈപ്പ് ചെയ്യുക... (ഉദാ: Knowledge, Love, Success)"></textarea>
+      <button class="clear-btn" id="clearBtn" title="മായ്ക്കുക">✖</button>
+    </div>
+
+    <!-- Live Manglish Suggestions -->
+    <div class="suggestions-bar" id="suggestionsBar"></div>
+
+    <div class="action-row">
+      <button class="btn-primary" id="searchBtn">🔍 മലയാളം അർത്ഥം കണ്ടെത്തുക</button>
+      <button class="btn-copy" id="copyInputBtn">📋 കോപ്പി ചെയ്യുക</button>
+    </div>
+
+    <!-- Dictionary Result Box -->
+    <div class="result-box" id="resultBox">
+      <div class="result-header">
+        <span class="result-label" id="resultLabel">മലയാളം അർത്ഥം</span>
+        <div class="result-tools">
+          <a class="icon-btn olam-btn" id="olamDirectLink" href="#" target="_blank">📖 ഓളത്തിൽ തുറക്കുക</a>
+          <button class="icon-btn" id="speakBtn">🔊 കേൾക്കുക</button>
+          <button class="icon-btn" id="copyResultBtn">📋 കോപ്പി</button>
+        </div>
+      </div>
+
+      <div class="main-meaning" id="mainMeaning"></div>
+      <div id="multiDictResults"></div>
+      <div class="status-row" id="statusRow"></div>
+    </div>
+  </div>
+
+  <footer>DiGi • ഓളം, ഗൂഗിൾ, മൈമെമ്മറി &amp; വിക്ഷണറി സംയോജിത ഡിക്ഷണറി</footer>
+  <div class="toast" id="toast">കോപ്പി ചെയ്തു!</div>
+
+  <script>
+    // 1. Live Date & Time (Shortened Malayalam Weekday without 'ആഴ്ച')
+    const mlDays = ['ഞായർ', 'തിങ്കൾ', 'ചൊവ്വ', 'ബുധൻ', 'വ്യാഴം', 'വെള്ളി', 'ശനി'];
+    function updateDateTime() {
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, '0');
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const yyyy = now.getFullYear();
+      const day = mlDays[now.getDay()];
+      document.getElementById('dateDisplay').textContent = `📅 ${dd}/${mm}/${yyyy} (${day})`;
+      document.getElementById('timeDisplay').textContent = `🕒 ${now.toLocaleTimeString('en-IN', {
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+      })}`;
+    }
+    setInterval(updateDateTime, 1000);
+    updateDateTime();
+
+    // 2. Day / Night Theme Toggle (Default Dark)
+    const themeToggle = document.getElementById('themeToggle');
+    const htmlEl = document.documentElement;
+    themeToggle.addEventListener('click', () => {
+      const isDark = htmlEl.getAttribute('data-theme') === 'dark';
+      htmlEl.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      themeToggle.textContent = isDark ? '🌙' : '☀️';
+    });
+
+    const posMalayalam = {
+      noun: 'നാമം (Noun)',
+      verb: 'ക്രിയ (Verb)',
+      adjective: 'വിശേഷണം (Adjective)',
+      adverb: 'ക്രിയാവിശേഷണം (Adverb)',
+      pronoun: 'സർവ്വനാമം (Pronoun)',
+      preposition: 'ഉപസർഗ്ഗം (Preposition)',
+      conjunction: 'സംയോജകം (Conjunction)',
+      interjection: 'വ്യാക്ഷേപകം (Interjection)'
+    };
+
+    // 3. Mode Switching
+    let currentMode = 'en-ml';
+    const modeBtns = document.querySelectorAll('.mode-btn');
+    const inputText = document.getElementById('inputText');
+    const suggestionsBar = document.getElementById('suggestionsBar');
+    const searchBtn = document.getElementById('searchBtn');
+    const resultBox = document.getElementById('resultBox');
+    const resultLabel = document.getElementById('resultLabel');
+    const olamDirectLink = document.getElementById('olamDirectLink');
+
+    modeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        modeBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentMode = btn.dataset.mode;
+        suggestionsBar.innerHTML = '';
+        resultBox.classList.remove('show');
+
+        if (currentMode === 'en-ml') {
+          inputText.placeholder = 'ഇവിടെ ഇംഗ്ലീഷ് വാക്ക് ടൈപ്പ് ചെയ്യുക... (ഉദാ: Knowledge, Love, Success)';
+          searchBtn.textContent = '🔍 മലയാളം അർത്ഥം കണ്ടെത്തുക';
+          resultLabel.textContent = 'മലയാളം അർത്ഥം';
+        } else if (currentMode === 'ml-en') {
+          inputText.placeholder = 'മംഗ്ലീഷിലോ മലയാളത്തിലോ ടൈപ്പ് ചെയ്യുക... (ഉദാ: sneham / സ്നേഹം)';
+          searchBtn.textContent = '🔍 ഇംഗ്ലീഷ് അർത്ഥം കണ്ടെത്തുക';
+          resultLabel.textContent = 'ഇംഗ്ലീഷ് അർത്ഥം';
+        } else {
+          inputText.placeholder = 'മംഗ്ലീഷിൽ ടൈപ്പ് ചെയ്ത് Space അമർത്തുക... (ഉദാ: namaskaram keralam)';
+          searchBtn.textContent = '✨ മലയാളത്തിലേക്ക് മാറ്റുക';
+        }
+      });
+    });
+
+    // 4. Manglish Transliteration
+    inputText.addEventListener('keydown', async (e) => {
+      if (e.key === 'Enter' && !e.shiftKey && currentMode !== 'manglish') {
+        e.preventDefault();
+        runLookup();
+        return;
+      }
+      if (e.key === ' ' && (currentMode === 'manglish' || currentMode === 'ml-en')) {
+        const words = inputText.value.split(/\s+/);
+        const lastWord = words[words.length - 1];
+        if (lastWord && /^[a-zA-Z]+$/.test(lastWord)) {
+          e.preventDefault();
+          const list = await getTransliteration(lastWord);
+          if (list.length > 0) {
+            words[words.length - 1] = list[0];
+            inputText.value = words.join(' ') + ' ';
+            suggestionsBar.innerHTML = '';
+          } else {
+            inputText.value += ' ';
+          }
+        }
+      }
+    });
+
+    let sugTimeout;
+    inputText.addEventListener('input', () => {
+      if (currentMode === 'en-ml') {
+        suggestionsBar.innerHTML = '';
+        return;
+      }
+      clearTimeout(sugTimeout);
+      const words = inputText.value.split(/\s+/);
+      const lastWord = words[words.length - 1];
+      if (!lastWord || !/^[a-zA-Z]+$/.test(lastWord)) {
+        suggestionsBar.innerHTML = '';
+        return;
+      }
+      sugTimeout = setTimeout(() => showSuggestions(lastWord), 160);
+    });
+
+    async function getTransliteration(word) {
+      try {
+        const url = `https://inputtools.google.com/request?text=${encodeURIComponent(word)}&itc=ml-t-i0-und&num=5&cp=0&cs=1&ie=utf-8&oe=utf-8&app=demopage`;
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data[0] === 'SUCCESS' && data[1]?.[0]?.[1]) return data[1][0][1];
+      } catch (e) {}
+      return [];
+    }
+
+    async function showSuggestions(word) {
+      const list = await getTransliteration(word);
+      suggestionsBar.innerHTML = '';
+      list.forEach(item => {
+        const chip = document.createElement('button');
+        chip.className = 'sug-chip';
+        chip.textContent = item;
+        chip.onclick = () => {
+          const words = inputText.value.split(/\s+/);
+          words[words.length - 1] = item;
+          inputText.value = words.join(' ') + ' ';
+          suggestionsBar.innerHTML = '';
+          inputText.focus();
+        };
+        suggestionsBar.appendChild(chip);
+      });
+    }
+
+    // CORS-safe Fetch Helper (Tries direct first, then AllOrigins proxy)
+    async function fetchWithCorsFallback(url, isJson = true) {
+      try {
+        const direct = await fetch(url);
+        if (direct.ok) return isJson ? await direct.json() : await direct.text();
+      } catch (e) {}
+
+      // Fallback via AllOrigins proxy (bypasses browser CORS blocks)
+      const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`;
+      const res = await fetch(proxyUrl);
+      if (!res.ok) throw new Error('Proxy failed');
+      const wrapped = await res.json();
+      if (!wrapped.contents) throw new Error('Empty proxy content');
+      return isJson ? JSON.parse(wrapped.contents) : wrapped.contents;
+    }
+
+    // Fetch & Parse Olam.in Dictionary directly via CORS proxy
+    async function fetchOlamDictionary(word, mode) {
+      const path = mode === 'en-ml' ? 'en_ml' : 'ml_ml';
+      const olamUrl = `https://olam.in/Dictionary/${path}/${encodeURIComponent(word.toLowerCase())}`;
+      const htmlText = await fetchWithCorsFallback(olamUrl, false);
+      const doc = new DOMParser().parseFromString(htmlText, 'text/html');
+
+      const meanings = [];
+      // Olam uses .definitions li or .olam-defs li
+      doc.querySelectorAll('.definitions li, ol.definitions li, #results li').forEach(li => {
+        const txt = li.textContent.replace(/\s+/g, ' ').trim();
+        if (txt && txt.length > 1 && txt.length < 160 && !meanings.includes(txt)) {
+          meanings.push(txt);
+        }
+      });
+      return meanings.slice(0, 15);
+    }
+
+    // Translate English explanation to Malayalam
+    async function translateToMalayalam(txt) {
+      try {
+        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ml&dt=t&q=${encodeURIComponent(txt)}`;
+        const d = await fetchWithCorsFallback(url, true);
+        if (d?.[0]) return d[0].map(i => i[0]).join('');
+      } catch {}
+      try {
+        const mm = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(txt)}&langpair=en|ml`).then(r => r.json());
+        return mm?.responseData?.translatedText || '';
+      } catch {
+        return '';
+      }
+    }
+
+    // 5. Multi-Source Lookup (Olam + Google + MyMemory + Wiktionary + Translated Definitions)
+    searchBtn.addEventListener('click', runLookup);
+
+    async function runLookup() {
+      let text = inputText.value.trim();
+      if (!text) return showToast('ദയവായി ഒരു വാക്ക് ടൈപ്പ് ചെയ്യുക');
+
+      if (currentMode === 'manglish') {
+        const words = text.split(/\s+/);
+        const converted = await Promise.all(words.map(async w => {
+          if (/^[a-zA-Z]+$/.test(w)) {
+            const list = await getTransliteration(w);
+            return list[0] || w;
+          }
+          return w;
+        }));
+        inputText.value = converted.join(' ');
+        showToast('മലയാളത്തിലേക്ക് മാറ്റി!');
+        return;
+      }
+
+      if (currentMode === 'ml-en' && /^[a-zA-Z\s]+$/.test(text)) {
+        const words = text.split(/\s+/);
+        const converted = await Promise.all(words.map(async w => {
+          const list = await getTransliteration(w);
+          return list[0] || w;
+        }));
+        text = converted.join(' ');
+        inputText.value = text;
+      }
+
+      const sl = currentMode === 'en-ml' ? 'en' : 'ml';
+      const tl = currentMode === 'en-ml' ? 'ml' : 'en';
+
+      const olamPath = currentMode === 'en-ml' ? 'en_ml' : 'ml_ml';
+      olamDirectLink.href = `https://olam.in/Dictionary/${olamPath}/${encodeURIComponent(text.toLowerCase())}`;
+
+      const mainMeaningEl = document.getElementById('mainMeaning');
+      const multiResultsEl = document.getElementById('multiDictResults');
+      const statusRow = document.getElementById('statusRow');
+
+      resultBox.classList.add('show');
+      mainMeaningEl.innerHTML = '<span class="loading">ഓളം, ഗൂഗിൾ, മൈമെമ്മറി, വിക്ഷണറി എന്നിവയിൽ തിരയുന്നു...</span>';
+      multiResultsEl.innerHTML = '';
+      statusRow.innerHTML = '';
+
+      const googleUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${tl}&dt=t&dt=bd&q=${encodeURIComponent(text)}`;
+      const myMemUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${sl}|${tl}`;
+      const wikiUrl = `https://ml.wiktionary.org/w/api.php?action=query&prop=extracts&explaintext=1&exintro=1&titles=${encodeURIComponent(text.toLowerCase())}&format=json&origin=*`;
+      const freeDictUrl = `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(text)}`;
+
+      const [olamRes, googleRes, myMemRes, wikiRes, freeDictRes] = await Promise.allSettled([
+        !text.includes(' ') ? fetchOlamDictionary(text, currentMode) : Promise.resolve([]),
+        fetchWithCorsFallback(googleUrl, true),
+        fetch(myMemUrl).then(r => r.json()),
+        fetch(wikiUrl).then(r => r.json()),
+        currentMode === 'en-ml' && !text.includes(' ')
+          ? fetch(freeDictUrl).then(r => r.ok ? r.json() : null)
+          : Promise.resolve(null)
+      ]);
+
+      let primaryMeaning = '';
+      let htmlOutput = '';
+      const statuses = [];
+
+      // 1) Olam Dictionary Results
+      if (olamRes.status === 'fulfilled' && olamRes.value.length > 0) {
+        statuses.push('✅ ഓളം (Olam)');
+        if (!primaryMeaning) primaryMeaning = olamRes.value[0];
+        htmlOutput += `<div class="source-card olam-card"><div class="source-title"><span>🟠 ഓളം ഡിക്ഷണറി (Olam.in)</span></div><div class="terms-list">`;
+        olamRes.value.forEach(m => {
+          htmlOutput += `<span class="term-badge" onclick="copyText('${m.replace(/'/g, "\\'")}')">${m}</span>`;
+        });
+        htmlOutput += `</div></div>`;
+      } else {
+        statuses.push('⚪ ഓളം (കണ്ടെത്തിയില്ല)');
+      }
+
+      // 2) Google Dictionary Results
+      if (googleRes.status === 'fulfilled' && googleRes.value?.[0]) {
+        statuses.push('✅ ഗൂഗിൾ');
+        const gMain = googleRes.value[0].map(i => i[0]).join('');
+        if (!primaryMeaning) primaryMeaning = gMain;
+
+        if (Array.isArray(googleRes.value[1]) && googleRes.value[1].length > 0) {
+          let gHtml = `<div class="source-card"><div class="source-title"><span>🔵 ഗൂഗിൾ ഡിക്ഷണറി (Google)</span></div>`;
+          googleRes.value[1].forEach(group => {
+            const posKey = (group[0] || '').toLowerCase();
+            const posLabel = posMalayalam[posKey] || group[0];
+            const terms = group[1] || [];
+            gHtml += `<span class="pos-tag">${posLabel}</span><div class="terms-list">`;
+            terms.slice(0, 12).forEach(t => {
+              gHtml += `<span class="term-badge" onclick="copyText('${t.replace(/'/g, "\\'")}')">${t}</span>`;
+            });
+            gHtml += `</div>`;
+          });
+          gHtml += `</div>`;
+          htmlOutput += gHtml;
+        }
+      } else {
+        statuses.push('⚪ ഗൂഗിൾ');
+      }
+
+      // 3) MyMemory Results
+      if (myMemRes.status === 'fulfilled' && myMemRes.value?.responseData?.translatedText) {
+        statuses.push('✅ മൈമെമ്മറി');
+        const mmMain = myMemRes.value.responseData.translatedText;
+        if (!primaryMeaning) primaryMeaning = mmMain;
+        const mmSet = new Set();
+        if (mmMain && mmMain !== primaryMeaning) mmSet.add(mmMain);
+        (myMemRes.value.matches || []).forEach(m => {
+          if (m.translation && m.translation.length < 50 && m.translation !== primaryMeaning) {
+            mmSet.add(m.translation);
+          }
+        });
+        if (mmSet.size > 0) {
+          htmlOutput += `<div class="source-card"><div class="source-title"><span>🌐 മറ്റ് അർത്ഥങ്ങൾ (MyMemory)</span></div><div class="terms-list">`;
+          Array.from(mmSet).slice(0, 8).forEach(t => {
+            htmlOutput += `<span class="term-badge" onclick="copyText('${t.replace(/'/g, "\\'")}')">${t}</span>`;
+          });
+          htmlOutput += `</div></div>`;
+        }
+      }
+
+      // 4) Detailed Explanations Translated to Malayalam
+      if (freeDictRes.status === 'fulfilled' && Array.isArray(freeDictRes.value) && freeDictRes.value[0]) {
+        const meanings = (freeDictRes.value[0].meanings || []).slice(0, 2);
+        const translatedDefs = await Promise.all(meanings.map(async m => {
+          const def = m.definitions?.[0]?.definition;
+          if (!def) return null;
+          const mlDef = await translateToMalayalam(def);
+          if (!mlDef) return null;
+          const posLabel = posMalayalam[m.partOfSpeech?.toLowerCase()] || m.partOfSpeech;
+          return { pos: posLabel, mlDef };
+        }));
+
+        const validDefs = translatedDefs.filter(Boolean);
+        if (validDefs.length > 0) {
+          statuses.push('✅ വിശദീകരണം');
+          htmlOutput += `<div class="source-card wiki-card"><div class="source-title"><span>📖 വിശദമായ മലയാളം അർത്ഥം</span></div>`;
+          validDefs.forEach(d => {
+            htmlOutput += `<span class="pos-tag">${d.pos}</span><div class="def-text">${d.mlDef}</div>`;
+          });
+          htmlOutput += `</div>`;
+        }
+      }
+
+      // 5) Malayalam Wiktionary
+      if (wikiRes.status === 'fulfilled' && wikiRes.value?.query?.pages) {
+        const pages = Object.values(wikiRes.value.query.pages);
+        if (pages[0] && pages[0].extract) {
+          const cleanExtract = pages[0].extract.trim().slice(0, 320);
+          if (cleanExtract) {
+            statuses.push('✅ വിക്ഷണറി');
+            htmlOutput += `<div class="source-card wiki-card"><div class="source-title"><span>📘 മലയാളം വിക്ഷണറി (Wiktionary)</span></div><div class="def-text">${cleanExtract}...</div></div>`;
+          }
+        }
+      }
+
+      if (!primaryMeaning) {
+        mainMeaningEl.textContent = 'അർത്ഥം കണ്ടെത്താനായില്ല. ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിക്കുക.';
+      } else {
+        mainMeaningEl.textContent = primaryMeaning;
+        multiResultsEl.innerHTML = htmlOutput;
+      }
+
+      statusRow.innerHTML = statuses.map(s => `<span class="status-pill">${s}</span>`).join('');
+    }
+
+    // 6. Clear, Copy & Speak
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      inputText.value = '';
+      suggestionsBar.innerHTML = '';
+      resultBox.classList.remove('show');
+      inputText.focus();
+    });
+
+    document.getElementById('copyInputBtn').addEventListener('click', () => {
+      if (!inputText.value.trim()) return showToast('കോപ്പി ചെയ്യാൻ ടെക്സ്റ്റ് ഇല്ല');
+      copyText(inputText.value);
+    });
+
+    document.getElementById('copyResultBtn').addEventListener('click', () => {
+      const txt = document.getElementById('mainMeaning').textContent;
+      if (!txt) return;
+      copyText(txt);
+    });
+
+    document.getElementById('speakBtn').addEventListener('click', () => {
+      const txt = document.getElementById('mainMeaning').textContent;
+      if (!txt || !('speechSynthesis' in window)) return;
+      const utter = new SpeechSynthesisUtterance(txt);
+      utter.lang = currentMode === 'en-ml' ? 'ml-IN' : 'en-US';
+      window.speechSynthesis.speak(utter);
+    });
+
+    function copyText(txt) {
+      navigator.clipboard.writeText(txt);
+      showToast('കോപ്പി ചെയ്തു!');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2000);
+    }
+  </script>
+</body>
+</html>
